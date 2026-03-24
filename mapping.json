@@ -1,0 +1,39 @@
+{
+  "in_tables": [
+    "actor",
+    "category",
+    "language",
+    "film",
+    "film_actor",
+    "film_category",
+    "country",
+    "city",
+    "address",
+    "store",
+    "staff",
+    "inventory"
+  ],
+  "out_tables": [
+    "customer",
+    "rental",
+    "payment"
+  ],
+  "table_map": {
+    "actor": "actor",
+    "category": "category",
+    "language": "language",
+    "film": "film",
+    "film_actor": "film_actor",
+    "film_category": "film_category",
+    "country": "country",
+    "city": "city",
+    "address": "address",
+    "store": "store",
+    "staff": "staff",
+    "inventory": "inventory",
+    "customer": "customer",
+    "rental": "rental",
+    "payment": "payment"
+  },
+  "column_map": {}
+}

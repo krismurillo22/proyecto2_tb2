@@ -1,0 +1,52 @@
+version: '3.9'
+
+services:
+  master_postgres:
+    image: postgres:16
+    container_name: master_postgres
+    environment:
+      POSTGRES_DB: pagila
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+
+  slave_cockroach:
+    image: cockroachdb/cockroach:v26.1.1
+    container_name: slave_cockroach
+    command: start-single-node --insecure
+    ports:
+      - "26257:26257"
+      - "8080:8080"
+    volumes:
+      - crdb_data:/cockroach/cockroach-data
+
+  synchronizer_app:
+    build: .
+    container_name: synchronizer_app
+    depends_on:
+      - master_postgres
+      - slave_cockroach
+    environment:
+      MASTER_HOST: master_postgres
+      MASTER_PORT: 5432
+      MASTER_DB: pagila
+      MASTER_USER: postgres
+      MASTER_PASSWORD: postgres
+      SLAVE_BOOTSTRAP_DB: defaultdb
+      SLAVE_DB: pagila_slave
+      SLAVE_HOST: slave_cockroach
+      SLAVE_PORT: 26257
+      SLAVE_USER: root
+      SLAVE_PASSWORD: ""
+      APP_PORT: 5000
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./mapping.json:/app/mapping.json
+
+volumes:
+  pg_data:
+  crdb_data:
